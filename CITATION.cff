@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Если вы используете онтологию, цитируйте её так."
+title: "Онтология цифровой тени актива (dsv)"
+version: 0.1.0
+license: CC-BY-NC-SA-4.0
+authors:
+  - family-names: Бабенко
+    given-names: Роман Владимирович
+repository-code: "https://github.com/romanbabenkorostov-ux/digital_shadow"

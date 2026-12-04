@@ -1,0 +1,28 @@
+@prefix ex: <https://example.org/dsv/pump/> .
+@prefix dsv: <https://github.com/romanbabenkorostov-ux/digital_shadow/raw/refs/heads/main/ontology/dsv.ttl#> .
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:snapshot a dsv:Snapshot ;
+    dc:date "2026-03-31"^^xsd:date ;
+    dsv:describesLot ex:lot ;
+    dsv:event ex:commissioning ;
+    dsv:flow ex:marchConsumption ;
+    dsv:level [ a dsv:AxisLevel ; dsv:axis "О" ; dsv:code "3" ],
+              [ a dsv:AxisLevel ; dsv:axis "П" ; dsv:code "У1" ],
+              [ a dsv:AxisLevel ; dsv:axis "И" ; dsv:code "И1" ],
+              [ a dsv:AxisLevel ; dsv:axis "М" ; dsv:code "Б1" ] .
+
+ex:lot a dsv:Lot ; dsv:includesRight ex:ownership .
+ex:ownership a dsv:Right ; rdfs:label "Право собственности"@ru ;
+    dsv:asset ex:pump ; dsv:holder ex:operator .
+ex:operator a dsv:Party ; rdfs:label "Учебный оператор"@ru .
+ex:pump a dsv:Equipment ; rdfs:label "Учебный насос"@ru .
+ex:commissioning a dsv:Event ; rdfs:label "Ввод насоса в эксплуатацию"@ru ;
+    dc:date "2026-03-01"^^xsd:date ; dsv:asset ex:pump .
+ex:pumpingNode a dsv:Node ; dsv:asset ex:pump .
+ex:electricity a dsv:Resource ; rdfs:label "Электроэнергия"@ru .
+ex:marchConsumption a dsv:Flow ; dsv:consumer ex:pumpingNode ;
+    dsv:resource ex:electricity ; dsv:quantity 1240.0 ; dsv:unit "кВт·ч" ;
+    dsv:periodStart "2026-03-01"^^xsd:date ; dsv:periodEnd "2026-03-31"^^xsd:date .

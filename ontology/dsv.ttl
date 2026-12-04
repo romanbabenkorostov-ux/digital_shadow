@@ -1,0 +1,45 @@
+@prefix dsv: <https://github.com/romanbabenkorostov-ux/digital_shadow/raw/refs/heads/main/ontology/dsv.ttl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<> a owl:Ontology ;
+    dc:title "Онтология цифровой тени актива"@ru ;
+    dc:creator "Бабенко Роман Владимирович" ;
+    dc:license <https://creativecommons.org/licenses/by-nc-sa/4.0/> ;
+    owl:versionInfo "0.1.0" .
+
+dsv:Asset a owl:Class ; rdfs:label "Актив"@ru .
+dsv:RegisteredRealEstate a owl:Class ; rdfs:subClassOf dsv:Asset ; rdfs:label "Зарегистрированный объект недвижимости"@ru .
+dsv:Accessory a owl:Class ; rdfs:subClassOf dsv:Asset ; rdfs:label "Принадлежность"@ru .
+dsv:Site a owl:Class ; rdfs:subClassOf dsv:Accessory ; rdfs:label "Площадка"@ru .
+dsv:Equipment a owl:Class ; rdfs:subClassOf dsv:Asset ; rdfs:label "Оборудование"@ru .
+dsv:Lot a owl:Class ; rdfs:label "Лот"@ru .
+dsv:Right a owl:Class ; rdfs:label "Право"@ru .
+dsv:Encumbrance a owl:Class ; rdfs:label "Обременение"@ru .
+dsv:Restriction a owl:Class ; rdfs:label "Ограничение"@ru .
+dsv:Party a owl:Class ; rdfs:label "Сторона"@ru .
+dsv:Event a owl:Class ; rdfs:label "Событие"@ru .
+dsv:Snapshot a owl:Class ; rdfs:label "Срез"@ru .
+dsv:Node a owl:Class ; rdfs:label "Технологический узел"@ru .
+dsv:Resource a owl:Class ; rdfs:label "Ресурс"@ru .
+dsv:Flow a owl:Class ; rdfs:label "Поток за период"@ru .
+dsv:AxisLevel a owl:Class ; rdfs:label "Уровень по оси"@ru .
+dsv:Threshold a owl:Class ; rdfs:label "Порог начала оценки"@ru .
+
+dsv:describesLot a owl:ObjectProperty ; rdfs:domain dsv:Snapshot ; rdfs:range dsv:Lot .
+dsv:includesRight a owl:ObjectProperty ; rdfs:domain dsv:Lot ; rdfs:range dsv:Right .
+dsv:asset a owl:ObjectProperty ; rdfs:range dsv:Asset .
+dsv:holder a owl:ObjectProperty ; rdfs:domain dsv:Right ; rdfs:range dsv:Party .
+dsv:event a owl:ObjectProperty ; rdfs:domain dsv:Snapshot ; rdfs:range dsv:Event .
+dsv:flow a owl:ObjectProperty ; rdfs:domain dsv:Snapshot ; rdfs:range dsv:Flow .
+dsv:consumer a owl:ObjectProperty ; rdfs:domain dsv:Flow ; rdfs:range dsv:Node .
+dsv:resource a owl:ObjectProperty ; rdfs:domain dsv:Flow ; rdfs:range dsv:Resource .
+dsv:level a owl:ObjectProperty ; rdfs:domain dsv:Snapshot ; rdfs:range dsv:AxisLevel .
+dsv:axis a owl:DatatypeProperty ; rdfs:domain dsv:AxisLevel ; rdfs:range xsd:string .
+dsv:code a owl:DatatypeProperty ; rdfs:domain dsv:AxisLevel ; rdfs:range xsd:string .
+dsv:quantity a owl:DatatypeProperty ; rdfs:domain dsv:Flow ; rdfs:range xsd:decimal .
+dsv:unit a owl:DatatypeProperty ; rdfs:domain dsv:Flow ; rdfs:range xsd:string .
+dsv:periodStart a owl:DatatypeProperty ; rdfs:domain dsv:Flow ; rdfs:range xsd:date .
+dsv:periodEnd a owl:DatatypeProperty ; rdfs:domain dsv:Flow ; rdfs:range xsd:date .
