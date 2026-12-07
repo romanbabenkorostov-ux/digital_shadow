@@ -77,3 +77,11 @@ dsv:currency a owl:DatatypeProperty ; rdfs:domain dsv:Valuation ; rdfs:range xsd
 dsv:useStatus a owl:DatatypeProperty ; rdfs:domain dsv:Asset ; rdfs:range xsd:string ;
     rdfs:comment "Степень использования в бизнес-функции: используется, не используется, консервация, не определено."@ru .
 dsv:technicalCondition a owl:DatatypeProperty ; rdfs:domain dsv:Asset ; rdfs:range xsd:string .
+
+dsv:Project a owl:Class ; rdfs:label "Проект цифровой тени"@ru .
+dsv:AssetVersion a owl:Class ; rdfs:label "Версия сведений об активе"@ru .
+dsv:project a owl:ObjectProperty ; rdfs:domain dsv:Snapshot ; rdfs:range dsv:Project .
+dsv:assetVersion a owl:ObjectProperty ; rdfs:domain dsv:Snapshot ; rdfs:range dsv:AssetVersion .
+dsv:validFrom a owl:DatatypeProperty ; rdfs:domain dsv:AssetVersion ; rdfs:range xsd:date .
+dsv:photo a owl:ObjectProperty ; rdfs:domain dsv:AssetVersion ;
+    rdfs:label "Снимок актива в данной версии сведений"@ru .

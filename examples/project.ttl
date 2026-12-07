@@ -1,0 +1,27 @@
+@prefix ex: <https://example.org/dsv/workshop/> .
+@prefix dsv: <https://github.com/romanbabenkorostov-ux/digital_shadow/raw/refs/heads/main/ontology/dsv.ttl#> .
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:workshop a dsv:Project ; dc:title "Учебная мастерская"@ru .
+ex:inspection a dsv:Snapshot ; dsv:project ex:workshop ;
+    dc:date "2026-03-20"^^xsd:date ; dsv:assetVersion ex:pumpInspection .
+
+ex:pumpInspection a dsv:AssetVersion ; dsv:asset ex:pump ;
+    dsv:validFrom "2026-03-20"^^xsd:date ; dsv:evidence ex:inspectionSheet ;
+    geo:hasGeometry [ a geo:Geometry ; geo:asWKT "POINT (0 0)"^^geo:wktLiteral ] ;
+    dsv:photo ex:pumpImage .
+ex:pump a dsv:Equipment ; dc:title "Учебный насос"@ru ;
+    dsv:welCardId "019c0000-0000-7000-8000-000000000002" .
+ex:inspectionSheet a dsv:Document ; dc:title "Учебный лист осмотра"@ru .
+ex:pumpImage dc:identifier "files/pump.jpg" ; dc:isPartOf ex:mapLayer .
+ex:mapLayer dc:identifier "workshop.kmz" .
+
+# Для оценки выбранного права использована та же версия сведений об оборудовании.
+ex:lotSnapshot a dsv:Snapshot ; dsv:project ex:workshop ;
+    dc:date "2026-03-31"^^xsd:date ; dsv:assetVersion ex:pumpInspection ;
+    dsv:describesLot ex:equipmentLot .
+ex:equipmentLot a dsv:Lot ; dsv:includesRight ex:ownership .
+ex:ownership a dsv:Right ; dsv:asset ex:pump ; dsv:holder ex:operator .
+ex:operator a dsv:Party ; dc:title "Учебный оператор"@ru .
