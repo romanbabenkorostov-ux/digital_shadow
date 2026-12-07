@@ -29,6 +29,14 @@ def check_example(path, vocabulary, asset_types):
     if not snapshots:
         raise ValueError(f"{path}: missing dsv:Snapshot")
     for snapshot in snapshots:
+        has_project = (snapshot, DSV.project, None) in graph
+        if has_project:
+            targets(snapshot, DSV.project, {DSV.Project})
+        if has_project or (snapshot, DSV.assetVersion, None) in graph:
+            for version in targets(snapshot, DSV.assetVersion, {DSV.AssetVersion}):
+                targets(version, DSV.asset, asset_types)
+        if has_project and (snapshot, DSV.describesLot, None) not in graph:
+            continue
         for lot in targets(snapshot, DSV.describesLot, {DSV.Lot}):
             for right in targets(lot, DSV.includesRight, {DSV.Right}):
                 targets(right, DSV.asset, asset_types)

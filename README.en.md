@@ -2,9 +2,15 @@
 
 [Русский](README.md) · **English**
 
-The dsv ontology, version 0.1.0 (draft), describes assets and the rights attached to them for the valuation of industrial lots. A lot groups the rights selected for valuation. A snapshot records the lot's composition on the valuation date, events, resource flows, and the documents the valuer uses to assign an uncertainty class to each axis. [Ontology in RDF Turtle](ontology/dsv.ttl).
+An asset digital shadow brings together identified assets, their condition and use, rights, restrictions, parties, history and sources. A project snapshot records which information applied on a selected date. For a valuation, the valuer groups the selected rights into a lot, specifies the valuation date and assigns uncertainty classes to that lot. [dsv ontology 0.1.0 (draft), RDF Turtle](ontology/dsv.ttl).
 
 Margarita R. Babenko and Roman V. Babenko describe the method in “Elements of Offensive Economic Security in Valuation Activities Using the Digital Shadow of an Asset.”
+
+## How a project is delivered
+
+In the delivery reviewed here, the recipient opens an HTML file containing project data, a map, history and asset schedules. A companion KMZ contains outlines and photographs. If the browser prompts for the layer, select the KMZ manually. The HTML can generate a photo report, an inspection inventory or a schedule for a selected lot. The delivery manifest lists each file in the revision, its size and its SHA-256 digest. [Illustrative delivery manifest (Russian)](docs/delivery-passport.txt) · [RDF project snapshot](examples/project.ttl).
+
+The delivery for the inspection of 23 September 2026 contains 67 assets and two lot records. The HTML was prepared on 26 October. The paper covers 71 assets and three valuation scenarios. The classes and values below refer to the paper’s example.
 
 ## Reading the uncertainty classes
 
