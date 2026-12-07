@@ -14,6 +14,10 @@ In the delivery reviewed here, the recipient opens an HTML file containing proje
 
 The delivery for the inspection of 23 September 2026 contains 67 assets and two lot records. The HTML was prepared on 26 October. The paper covers 71 assets and three valuation scenarios. The classes and values below refer to the paper’s example.
 
+## Secured lending lifecycle
+
+The roadmap follows the owner preparing the asset digital shadow (DCV) and the bank accepting the lot as collateral. If the borrower defaults, the parties use the original snapshot to prepare the lot for sale. The final stages cover handover to the auction organizer, transfer of rights to the buyer and operational handover to the buyer’s teams. [Roadmap from collateral preparation to buyer handover (in Russian)](docs/collateral-lending-roadmap.md).
+
 ## Reading the uncertainty classes
 
 The Russian-language Excel workbook supports up to five alternative lots. Complete each lot’s evidence checklist to calculate its uncertainty classes, simulate a coverage interval using Monte Carlo sampling and generate a passage for the valuation report. Start with the “Порядок работы” worksheet. [Download the valuation workbook](valuation/DSV_valuation.xlsx).
