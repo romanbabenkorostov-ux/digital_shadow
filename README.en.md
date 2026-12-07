@@ -1,0 +1,52 @@
+# Asset digital shadow (dsv)
+
+[Русский](README.md) · **English**
+
+The dsv ontology, version 0.1.0 (draft), describes assets and the rights attached to them for the valuation of industrial lots. A lot groups the rights selected for valuation. A snapshot records the lot's composition on the valuation date, events, resource flows, and the documents the valuer uses to assign an uncertainty class to each axis. [Ontology in RDF Turtle](ontology/dsv.ttl).
+
+Margarita R. Babenko and Roman V. Babenko describe the method in “Elements of Offensive Economic Security in Valuation Activities Using the Digital Shadow of an Asset.”
+
+## Reading the uncertainty classes
+
+On the snapshot date, each applicable axis receives a class from 5 (highest uncertainty) to 1 (lowest). The RDF data uses the Cyrillic axis identifiers shown below.
+
+| Axis | Subject | Evidence used to assign a class |
+|---|---|---|
+| О | Asset | Composition, technical condition, use and maturity of technical documentation |
+| П | Rights and restrictions | Register of rights, encumbrances, restrictions on asset use and disclosure of supporting documents |
+| И | History and relationships | Dates of events, transfers of rights, beneficiaries' roles and supporting contracts |
+| М | Material and energy balance | For production facilities, design estimates, accounting records or measurements of resource flows by process node and period |
+
+The lot takes the highest class number among the applicable axes. Valuation can begin when the class number on each applicable axis is at or below its agreed threshold. The paper uses class 5 as the default threshold. The parties may choose class 3 for collateral valuation. If an axis is inapplicable, the snapshot records the reason. If an applicable axis has yet to receive a class, the overall lot class remains undetermined.
+
+The indicative range associated with a class requires calibration. The valuer calculates the coverage interval separately using a valuation model and reports its coverage probability.
+
+## Example snapshot
+
+The pump lot comprises the ownership right as of 31 March 2026. The operator declared the equipment and ownership (О5, П5). A chronology records the acquisition and commissioning dates (И4). The design balance gives a standard electricity consumption of 1,240 kWh for March (М4). The lot's overall class is 5, which meets the default threshold. A threshold of 3 would require additional evidence on all four axes. [Pump snapshot](examples/pump.ttl).
+
+The same snapshot lists three synthetic documents and a separate valuation result. Assuming a uniform distribution from RUB 80,000 to RUB 120,000, the point estimate is RUB 100,000 and the central 90% coverage interval is RUB 82,000 to RUB 118,000. [Vocabulary and data entry rules (Russian)](docs/ontology_classes.md).
+
+The pump retains its UUIDv7 WEL-CARD identifier when ownership changes. The SHA-256 digest lets the recipient verify that the snapshot file matches the one recorded at handover. [Example checksum (Russian)](docs/ontology_classes.md#идентификация-и-передача-среза).
+
+## Terms of use
+
+Roman V. Babenko is the author and rights holder of the dsv ontology. CC BY-NC-SA 4.0 applies by default to the ontology and its examples in `ontology/` and `examples/`. These materials may be shared and adapted for non-commercial purposes with attribution. Adaptations must be distributed under the same terms. [Full license](LICENSE) · [License summary](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en).
+
+### Commercial use
+
+Roman V. Babenko grants a separate commercial license by written agreement for uses including paid valuation, consulting and IT services. Under the agreement, he reviews how the ontology is applied, including how valuers and clients complete the digital shadow, assign classes on the four axes and interpret results. He also supports commercial implementation.
+
+The parties agree on the terms in writing. Margarita R. Babenko is a co-author of the paper. For ontology licensing, contact Roman V. Babenko at [babenko@yandex.ru](mailto:babenko@yandex.ru).
+
+## Citation
+
+Babenko, R. V. Asset digital shadow ontology (dsv). Version 0.1.0. CC BY-NC-SA 4.0. [Repository](https://github.com/romanbabenkorostov-ux/digital_shadow).
+
+[Citation metadata](CITATION.cff) · [Publication instructions (Russian)](docs/INSTRUCTION.md).
+
+## Agricultural experiment digital shadow
+
+The agricultural experiment contract, schema and ontology describe the field trial export, measurement provenance and data quality checks. [Agricultural experiment documentation (Russian)](agroexp/README.md).
+
+Digital shadows for business assets — [ekcelo.ru](https://ekcelo.ru/).

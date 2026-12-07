@@ -1,0 +1,2 @@
+# The published SHA-256 covers the exact bytes of the synthetic snapshot.
+examples/pump.ttl text eol=lf
