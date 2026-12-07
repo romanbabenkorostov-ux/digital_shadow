@@ -8,6 +8,8 @@ Margarita R. Babenko and Roman V. Babenko describe the method in “Elements of 
 
 ## Reading the uncertainty classes
 
+The Russian-language Excel workbook supports up to five alternative lots. Complete each lot’s evidence checklist to calculate its uncertainty classes, simulate a coverage interval using Monte Carlo sampling and generate a passage for the valuation report. Start with the “Порядок работы” worksheet. [Download the valuation workbook](valuation/DSV_valuation.xlsx).
+
 On the snapshot date, each applicable axis receives a class from 5 (highest uncertainty) to 1 (lowest). The RDF data uses the Cyrillic axis identifiers shown below.
 
 | Axis | Subject | Evidence used to assign a class |
