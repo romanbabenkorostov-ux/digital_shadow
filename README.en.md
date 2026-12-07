@@ -8,6 +8,8 @@ Margarita R. Babenko and Roman V. Babenko describe the method in “Elements of 
 
 ## How a project is delivered
 
+[Download the presentation for asset digital shadow users (PDF, in Russian)](digital_shadow_active.pdf).
+
 In the delivery reviewed here, the recipient opens an HTML file containing project data, a map, history and asset schedules. A companion KMZ contains outlines and photographs. If the browser prompts for the layer, select the KMZ manually. The HTML can generate a photo report, an inspection inventory or a schedule for a selected lot. The delivery manifest lists each file in the revision, its size and its SHA-256 digest. [Illustrative delivery manifest (Russian)](docs/delivery-passport.txt) · [RDF project snapshot](examples/project.ttl).
 
 The delivery for the inspection of 23 September 2026 contains 67 assets and two lot records. The HTML was prepared on 26 October. The paper covers 71 assets and three valuation scenarios. The classes and values below refer to the paper’s example.
