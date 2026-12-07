@@ -43,3 +43,37 @@ dsv:quantity a owl:DatatypeProperty ; rdfs:domain dsv:Flow ; rdfs:range xsd:deci
 dsv:unit a owl:DatatypeProperty ; rdfs:domain dsv:Flow ; rdfs:range xsd:string .
 dsv:periodStart a owl:DatatypeProperty ; rdfs:domain dsv:Flow ; rdfs:range xsd:date .
 dsv:periodEnd a owl:DatatypeProperty ; rdfs:domain dsv:Flow ; rdfs:range xsd:date .
+
+# Класс проработки данных и согласованный порог задаются для каждой оси.
+dsv:Threshold rdfs:subClassOf dsv:AxisLevel .
+dsv:threshold a owl:ObjectProperty ; rdfs:domain dsv:Snapshot ; rdfs:range dsv:Threshold .
+dsv:axis rdfs:comment "Кириллическое обозначение оси: О, П, И или М."@ru .
+dsv:code rdfs:comment "Класс применимой оси или её порог: строка от 5 (наибольшая неопределённость) до 1 (наименьшая)."@ru .
+dsv:inapplicableAxis a owl:DatatypeProperty ; rdfs:domain dsv:Snapshot ; rdfs:range xsd:string ;
+    rdfs:comment "Явная отметка неприменимости оси, например М для непроизводственного лота. Причину указывают в описании среза."@ru .
+dsv:lotClass a owl:DatatypeProperty ; rdfs:domain dsv:Snapshot ; rdfs:range xsd:integer ;
+    rdfs:comment "Наибольший номер класса среди всех применимых осей на дату среза."@ru .
+
+# Реестр источников среза и документы, подтверждающие конкретные сведения.
+dsv:Document a owl:Class ; rdfs:label "Документ-основание"@ru .
+dsv:document a owl:ObjectProperty ; rdfs:domain dsv:Snapshot ; rdfs:range dsv:Document .
+dsv:evidence a owl:ObjectProperty ; rdfs:range dsv:Document .
+dsv:welCardId a owl:DatatypeProperty ; rdfs:domain dsv:Asset ; rdfs:range xsd:string ;
+    rdfs:comment "Сквозной идентификатор актива в формате UUIDv7 (WEL-CARD)."@ru .
+dsv:encumbrance a owl:ObjectProperty ; rdfs:domain dsv:Right ; rdfs:range dsv:Encumbrance .
+dsv:restriction a owl:ObjectProperty ; rdfs:domain dsv:Asset ; rdfs:range dsv:Restriction .
+dsv:right a owl:ObjectProperty ; rdfs:domain dsv:Event ; rdfs:range dsv:Right .
+dsv:producer a owl:ObjectProperty ; rdfs:domain dsv:Flow ; rdfs:range dsv:Node .
+
+# Денежный результат относится к конкретному срезу лота.
+dsv:Valuation a owl:Class ; rdfs:label "Результат оценки"@ru .
+dsv:valuation a owl:ObjectProperty ; rdfs:domain dsv:Snapshot ; rdfs:range dsv:Valuation .
+dsv:pointValue a owl:DatatypeProperty ; rdfs:domain dsv:Valuation ; rdfs:range xsd:decimal .
+dsv:lowerBound a owl:DatatypeProperty ; rdfs:domain dsv:Valuation ; rdfs:range xsd:decimal .
+dsv:upperBound a owl:DatatypeProperty ; rdfs:domain dsv:Valuation ; rdfs:range xsd:decimal .
+dsv:coverageProbability a owl:DatatypeProperty ; rdfs:domain dsv:Valuation ; rdfs:range xsd:decimal ;
+    rdfs:comment "Вероятность охвата от 0 до 1."@ru .
+dsv:currency a owl:DatatypeProperty ; rdfs:domain dsv:Valuation ; rdfs:range xsd:string .
+dsv:useStatus a owl:DatatypeProperty ; rdfs:domain dsv:Asset ; rdfs:range xsd:string ;
+    rdfs:comment "Степень использования в бизнес-функции: используется, не используется, консервация, не определено."@ru .
+dsv:technicalCondition a owl:DatatypeProperty ; rdfs:domain dsv:Asset ; rdfs:range xsd:string .

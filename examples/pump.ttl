@@ -7,22 +7,44 @@
 ex:snapshot a dsv:Snapshot ;
     dc:date "2026-03-31"^^xsd:date ;
     dsv:describesLot ex:lot ;
-    dsv:event ex:commissioning ;
+    dsv:event ex:acquisition, ex:commissioning ;
     dsv:flow ex:marchConsumption ;
-    dsv:level [ a dsv:AxisLevel ; dsv:axis "О" ; dsv:code "3" ],
-              [ a dsv:AxisLevel ; dsv:axis "П" ; dsv:code "У1" ],
-              [ a dsv:AxisLevel ; dsv:axis "И" ; dsv:code "И1" ],
-              [ a dsv:AxisLevel ; dsv:axis "М" ; dsv:code "Б1" ] .
+    dsv:document ex:questionnaire, ex:history, ex:energyPlan ;
+    dsv:level [ a dsv:AxisLevel ; dsv:axis "О" ; dsv:code "5" ; dsv:evidence ex:questionnaire ],
+              [ a dsv:AxisLevel ; dsv:axis "П" ; dsv:code "5" ; dsv:evidence ex:questionnaire ],
+              [ a dsv:AxisLevel ; dsv:axis "И" ; dsv:code "4" ; dsv:evidence ex:history ],
+              [ a dsv:AxisLevel ; dsv:axis "М" ; dsv:code "4" ; dsv:evidence ex:energyPlan ] ;
+    dsv:threshold [ a dsv:Threshold ; dsv:axis "О" ; dsv:code "5" ],
+                  [ a dsv:Threshold ; dsv:axis "П" ; dsv:code "5" ],
+                  [ a dsv:Threshold ; dsv:axis "И" ; dsv:code "5" ],
+                  [ a dsv:Threshold ; dsv:axis "М" ; dsv:code "5" ] ;
+    dsv:lotClass 5 ; dsv:valuation ex:estimate .
+
+ex:questionnaire a dsv:Document ; dc:title "Анкета оператора, УЧ-01"@ru ;
+    dc:description "Предварительный перечень оборудования, заявленные состояние, функция и право собственности."@ru .
+ex:history a dsv:Document ; dc:title "Хронология оператора, УЧ-02"@ru ;
+    dc:description "Зафиксированы даты приобретения и ввода насоса. Договор и акт ввода не представлены."@ru .
+ex:energyPlan a dsv:Document ; dc:title "Укрупнённый проектный баланс, УЧ-03"@ru ;
+    dc:description "Нормативные объёмы перекачки и энергопотребление по установке в целом."@ru .
+ex:estimate a dsv:Valuation ; dsv:currency "RUB" ; dsv:pointValue 100000.0 ;
+    dsv:lowerBound 82000.0 ; dsv:upperBound 118000.0 ; dsv:coverageProbability 0.90 ;
+    dc:description "Учебное допущение: стоимость права равномерно распределена от 80 000 до 120 000 рублей. Границы — квантили 0,05 и 0,95."@ru .
 
 ex:lot a dsv:Lot ; dsv:includesRight ex:ownership .
 ex:ownership a dsv:Right ; rdfs:label "Право собственности"@ru ;
-    dsv:asset ex:pump ; dsv:holder ex:operator .
+    dsv:asset ex:pump ; dsv:holder ex:operator ; dsv:evidence ex:questionnaire .
 ex:operator a dsv:Party ; rdfs:label "Учебный оператор"@ru .
-ex:pump a dsv:Equipment ; rdfs:label "Учебный насос"@ru .
+ex:pump a dsv:Equipment ; rdfs:label "Учебный насос"@ru ;
+    dsv:welCardId "019c0000-0000-7000-8000-000000000001" ;
+    dsv:technicalCondition "работоспособное" ; dsv:useStatus "используется" ;
+    dsv:evidence ex:questionnaire .
+ex:acquisition a dsv:Event ; rdfs:label "Приобретение насоса"@ru ;
+    dc:date "2026-02-20"^^xsd:date ; dsv:right ex:ownership ; dsv:evidence ex:history .
 ex:commissioning a dsv:Event ; rdfs:label "Ввод насоса в эксплуатацию"@ru ;
-    dc:date "2026-03-01"^^xsd:date ; dsv:asset ex:pump .
+    dc:date "2026-03-01"^^xsd:date ; dsv:asset ex:pump ; dsv:evidence ex:history .
 ex:pumpingNode a dsv:Node ; dsv:asset ex:pump .
 ex:electricity a dsv:Resource ; rdfs:label "Электроэнергия"@ru .
 ex:marchConsumption a dsv:Flow ; dsv:consumer ex:pumpingNode ;
+    dc:description "Нормативное потребление по проектному балансу"@ru ; dsv:evidence ex:energyPlan ;
     dsv:resource ex:electricity ; dsv:quantity 1240.0 ; dsv:unit "кВт·ч" ;
     dsv:periodStart "2026-03-01"^^xsd:date ; dsv:periodEnd "2026-03-31"^^xsd:date .
