@@ -1,0 +1,66 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@vocab": "https://raw.githubusercontent.com/romanbabenkorostov-ux/digital_shadow/main/odses/provenance.ttl#",
+    "id": "@id",
+    "type": "@type",
+    "series": {
+      "@type": "@id"
+    },
+    "previous": {
+      "@type": "@id"
+    },
+    "file": {
+      "@type": "@id"
+    }
+  },
+  "id": "urn:example:revision-1",
+  "type": "Revision",
+  "series": "urn:example:series",
+  "author": "Учебный оператор",
+  "reason": "Первичная регистрация",
+  "recordedAt": "2026-03-20T12:00:00Z",
+  "sources": [
+    {
+      "id": "urn:example:book",
+      "type": "SourceFile",
+      "filename": "example.xlsx",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "urn:example:report",
+      "type": "SourceFile",
+      "filename": "example.docx",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  ],
+  "observations": [
+    {
+      "type": "Observation",
+      "indicator": "Условный показатель",
+      "unit": "% от контроля",
+      "environment": "Учебный образец",
+      "substance": "Учебный материал",
+      "form": "Исходная",
+      "level": "Контроль",
+      "aggregation": "Среднее по источнику",
+      "value": 100,
+      "locations": [
+        {
+          "type": "Locator",
+          "file": "urn:example:book",
+          "sheet": "Данные",
+          "cell": "C3"
+        },
+        {
+          "type": "Locator",
+          "file": "urn:example:report",
+          "block": 4,
+          "row": 2,
+          "column": 2,
+          "component": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+@prefix o: <https://raw.githubusercontent.com/romanbabenkorostov-ux/digital_shadow/main/odses/provenance.ttl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<> a owl:Ontology ; rdfs:label "ODSES — происхождение наблюдений почвенного опыта"@ru .
+o:Revision a owl:Class ; rdfs:label "Редакция ряда наблюдений"@ru .
+o:Observation a owl:Class ; rdfs:label "Наблюдение в редакции"@ru .
+o:SourceFile a owl:Class ; rdfs:label "Редакция исходного файла"@ru .
+o:Locator a owl:Class ; rdfs:label "Адрес значения в источнике"@ru .
+o:Series a owl:Class ; rdfs:label "Ряд наблюдений одного дизайна"@ru .
+o:series a owl:ObjectProperty ; rdfs:range o:Series .
+o:previous a owl:ObjectProperty ; rdfs:range o:Revision .
+o:observations a owl:ObjectProperty ; rdfs:range o:Observation .
+o:sources a owl:ObjectProperty ; rdfs:range o:SourceFile .
+o:locations a owl:ObjectProperty ; rdfs:range o:Locator .
+o:file a owl:ObjectProperty ; rdfs:range o:SourceFile .
+o:sha256 a owl:DatatypeProperty .
+o:filename a owl:DatatypeProperty .
+o:author a owl:DatatypeProperty .
+o:reason a owl:DatatypeProperty .
+o:recordedAt a owl:DatatypeProperty .
+o:indicator a owl:DatatypeProperty .
+o:unit a owl:DatatypeProperty .
+o:environment a owl:DatatypeProperty .
+o:substance a owl:DatatypeProperty .
+o:form a owl:DatatypeProperty .
+o:level a owl:DatatypeProperty .
+o:value a owl:DatatypeProperty .
+o:aggregation a owl:DatatypeProperty .
+o:sheet a owl:DatatypeProperty .
+o:cell a owl:DatatypeProperty .
+o:block a owl:DatatypeProperty .
+o:row a owl:DatatypeProperty .
+o:column a owl:DatatypeProperty .
+o:component a owl:DatatypeProperty .

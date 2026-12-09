@@ -1,0 +1,17 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@vocab": "https://raw.githubusercontent.com/romanbabenkorostov-ux/digital_shadow/main/odses/provenance.ttl#",
+    "id": "@id",
+    "type": "@type",
+    "series": {
+      "@type": "@id"
+    },
+    "previous": {
+      "@type": "@id"
+    },
+    "file": {
+      "@type": "@id"
+    }
+  }
+}
