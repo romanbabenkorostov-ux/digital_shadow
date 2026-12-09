@@ -63,6 +63,8 @@ Babenko, R. V. Asset digital shadow ontology (dsv). Version 0.1.0. CC BY-NC-SA 4
 
 ## Agricultural experiment digital shadow
 
+The ODSES provenance profile records numerical observations from soil experiments. Each observation can be traced to its revision, source files and exact value locations. [ODSES vocabulary, schema and example](odses/README.md).
+
 The agricultural experiment contract, schema and ontology describe the field trial export, measurement provenance and data quality checks. [Agricultural experiment documentation (Russian)](agroexp/README.md).
 
 Digital shadows for business assets — [ekcelo.ru](https://ekcelo.ru/).

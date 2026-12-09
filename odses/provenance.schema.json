@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "@context",
+    "id",
+    "type",
+    "series",
+    "author",
+    "reason",
+    "recordedAt",
+    "sources",
+    "observations"
+  ],
+  "properties": {
+    "@context": {
+      "const": {
+        "@version": 1.1,
+        "@vocab": "https://raw.githubusercontent.com/romanbabenkorostov-ux/digital_shadow/main/odses/provenance.ttl#",
+        "id": "@id",
+        "type": "@type",
+        "series": {
+          "@type": "@id"
+        },
+        "previous": {
+          "@type": "@id"
+        },
+        "file": {
+          "@type": "@id"
+        }
+      }
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "const": "Revision"
+    },
+    "series": {
+      "type": "string",
+      "minLength": 1
+    },
+    "previous": {
+      "type": "string",
+      "minLength": 1
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "recordedAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "filename",
+          "sha256"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "const": "SourceFile"
+          },
+          "filename": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "observations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "indicator",
+          "unit",
+          "environment",
+          "substance",
+          "form",
+          "level",
+          "aggregation",
+          "value",
+          "locations"
+        ],
+        "properties": {
+          "type": {
+            "const": "Observation"
+          },
+          "indicator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "environment": {
+            "type": "string",
+            "minLength": 1
+          },
+          "substance": {
+            "type": "string",
+            "minLength": 1
+          },
+          "form": {
+            "type": "string",
+            "minLength": 1
+          },
+          "level": {
+            "type": "string",
+            "minLength": 1
+          },
+          "aggregation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "type": "number"
+          },
+          "locations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "file",
+                    "sheet",
+                    "cell"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "Locator"
+                    },
+                    "file": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "sheet": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "cell": {
+                      "type": "string",
+                      "pattern": "^[A-Z]+[1-9][0-9]*$"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "file",
+                    "block",
+                    "row",
+                    "column",
+                    "component"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "Locator"
+                    },
+                    "file": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "block": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "row": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "column": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "component": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
