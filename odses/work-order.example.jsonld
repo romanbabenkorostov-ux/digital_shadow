@@ -1,0 +1,60 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@vocab": "https://raw.githubusercontent.com/romanbabenkorostov-ux/digital_shadow/main/odses/provenance.ttl#",
+    "id": "@id",
+    "type": "@type",
+    "series": {
+      "@type": "@id"
+    },
+    "previous": {
+      "@type": "@id"
+    },
+    "file": {
+      "@type": "@id"
+    },
+    "lab": "urn:labnoc:work-order:v1:"
+  },
+  "id": "urn:uuid:11111111-1111-4111-8111-111111111111",
+  "type": "lab:WorkOrder",
+  "lab:profile": "labnoc.work-order/1",
+  "lab:draft": {
+    "id": "urn:uuid:22222222-2222-4222-8222-222222222222"
+  },
+  "lab:search": {
+    "id": "urn:uuid:33333333-3333-4333-8333-333333333333"
+  },
+  "lab:design": {
+    "id": "urn:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "lab:experiment": "training-01",
+  "lab:description": "Synthetic soil observation",
+  "substance": "Material A",
+  "environment": "Reference soil",
+  "indicator": "Index A",
+  "unit": "arbitrary units",
+  "lab:method": "Training method",
+  "sources": [
+    {
+      "id": "urn:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "type": "SourceFile",
+      "filename": "example-approval.txt",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "lab:approvalLocator": "paragraph 1",
+  "lab:rows": [
+    {
+      "id": "urn:uuid:48707e7b-3835-5413-b9d1-12c0d9417dcd",
+      "type": "lab:PlannedRow",
+      "lab:variant": "Reference",
+      "lab:repeat": 1
+    },
+    {
+      "id": "urn:uuid:33ecc3de-8e08-5c1a-b804-8191ebac8620",
+      "type": "lab:PlannedRow",
+      "lab:variant": "Reference",
+      "lab:repeat": 2
+    }
+  ]
+}
