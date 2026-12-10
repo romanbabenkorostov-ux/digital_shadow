@@ -1,0 +1,19 @@
+@prefix lab: <urn:labnoc:work-order:v1:> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<> a owl:Ontology ; rdfs:label "ODSES work order profile"@en .
+lab:WorkOrder a owl:Class ; rdfs:label "Laboratory work order"@en, "Задание лаборатории"@ru .
+lab:PlannedRow a owl:Class ; rdfs:label "Planned replicate"@en, "Планируемая повторность"@ru .
+lab:draft a owl:ObjectProperty ; rdfs:domain lab:WorkOrder .
+lab:search a owl:ObjectProperty ; rdfs:domain lab:WorkOrder .
+lab:design a owl:ObjectProperty ; rdfs:domain lab:WorkOrder .
+lab:rows a owl:ObjectProperty ; rdfs:domain lab:WorkOrder ; rdfs:range lab:PlannedRow .
+lab:profile a owl:DatatypeProperty ; rdfs:domain lab:WorkOrder ; rdfs:range xsd:string .
+lab:experiment a owl:DatatypeProperty ; rdfs:domain lab:WorkOrder ; rdfs:range xsd:string .
+lab:description a owl:DatatypeProperty ; rdfs:domain lab:WorkOrder ; rdfs:range xsd:string .
+lab:method a owl:DatatypeProperty ; rdfs:domain lab:WorkOrder ; rdfs:range xsd:string .
+lab:approvalLocator a owl:DatatypeProperty ; rdfs:domain lab:WorkOrder ; rdfs:range xsd:string .
+lab:variant a owl:DatatypeProperty ; rdfs:domain lab:PlannedRow ; rdfs:range xsd:string .
+lab:repeat a owl:DatatypeProperty ; rdfs:domain lab:PlannedRow ; rdfs:range xsd:integer .
