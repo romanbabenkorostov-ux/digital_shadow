@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "@context": {
+      "const": {
+        "@version": 1.1,
+        "@vocab": "https://raw.githubusercontent.com/romanbabenkorostov-ux/digital_shadow/main/odses/provenance.ttl#",
+        "id": "@id",
+        "type": "@type",
+        "series": {
+          "@type": "@id"
+        },
+        "previous": {
+          "@type": "@id"
+        },
+        "file": {
+          "@type": "@id"
+        },
+        "prov": "http://www.w3.org/ns/prov#",
+        "dct": "http://purl.org/dc/terms/",
+        "dcat": "http://www.w3.org/ns/dcat#"
+      }
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^urn:sha256:[a-f0-9]{64}$",
+      "maxLength": 75
+    },
+    "type": {
+      "const": "prov:Plan"
+    },
+    "dct:subject": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "dct:description": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "const": [
+              "SourceFile",
+              "dcat:Distribution"
+            ]
+          },
+          "filename": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "maxLength": 64
+          },
+          "dcat:byteSize": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "dct:description": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "type",
+          "filename",
+          "sha256",
+          "dcat:byteSize",
+          "dct:description"
+        ]
+      }
+    },
+    "prov:wasRevisionOf": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^urn:sha256:[a-f0-9]{64}$",
+          "maxLength": 75
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "dct:isPartOf": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "http://xmlns.com/foaf/0.1/Project"
+        },
+        "dct:title": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "type",
+        "dct:title"
+      ]
+    },
+    "urn:labnoc:design:hypothesis": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "urn:labnoc:design:protocol": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "@type": {
+          "const": "@json"
+        },
+        "@value": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "@type",
+        "@value"
+      ]
+    }
+  },
+  "required": [
+    "@context",
+    "id",
+    "type",
+    "dct:subject",
+    "dct:description",
+    "sources"
+  ]
+}

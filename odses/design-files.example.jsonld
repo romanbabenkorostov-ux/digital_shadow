@@ -1,0 +1,36 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@vocab": "https://raw.githubusercontent.com/romanbabenkorostov-ux/digital_shadow/main/odses/provenance.ttl#",
+    "id": "@id",
+    "type": "@type",
+    "series": {
+      "@type": "@id"
+    },
+    "previous": {
+      "@type": "@id"
+    },
+    "file": {
+      "@type": "@id"
+    },
+    "prov": "http://www.w3.org/ns/prov#",
+    "dct": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#"
+  },
+  "id": "urn:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "type": "prov:Plan",
+  "dct:subject": "Учебный опыт",
+  "dct:description": "Демонстрационные данные",
+  "sources": [
+    {
+      "type": [
+        "SourceFile",
+        "dcat:Distribution"
+      ],
+      "filename": "пример/данные.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dcat:byteSize": 0,
+      "dct:description": "Пустой учебный файл"
+    }
+  ]
+}
