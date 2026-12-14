@@ -14,6 +14,10 @@ The embedded JSON-LD uses the ODSES provenance terms and the work-order vocabula
 
 [Словарь / Vocabulary](work-order.ttl) · [Схема / JSON Schema](work-order.schema.json) · [Учебный пример / Synthetic example](work-order.example.jsonld)
 
+Вариант с разметкой определений содержит `lab:determination` в каждой строке. В этом случае `lab:repeat` задаёт позицию строки в варианте, а `lab:number` обозначает номер повторности опыта либо определения в серии. Например, в учебном задании две навески H1 и H2 взяты из одной пробы S1 с опытной единицы P1. Это два параллельных определения и одна опытная единица. Для повторных измерений в точке указывают `lab:point` и `lab:series`. Навеска требует указания пробы. Для единичного замера номер определения оставляют пустым.
+
+In a detailed variant each row carries `lab:determination`. The row position (`lab:repeat`) is separate from the replicate or series number (`lab:number`). The example describes two portions of one sample. Count experimental units by their identifiers (`lab:unit`). The top-level `unit` is the unit of measurement.
+
 ## Квитанция возврата / Laboratory receipt
 
 [Словарь / Vocabulary](receipt.ttl) · [Схема / JSON Schema](receipt.schema.json) · [Вымышленный пример / Synthetic example](receipt.example.jsonld)

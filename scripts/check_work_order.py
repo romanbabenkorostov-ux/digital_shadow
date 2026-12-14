@@ -10,6 +10,37 @@ from rdflib import Graph, RDF, URIRef
 PROFILE = Path(__file__).resolve().parents[1] / "odses"
 
 
+def check_determinations(rows):
+    modes, samples, units, numbers = {}, {}, {}, {}
+    seen = set()
+    for row in rows:
+        variant = row["lab:variant"]
+        entry = row.get("lab:determination")
+        if modes.setdefault(variant, bool(entry)) != bool(entry):
+            raise ValueError("Incomplete determination plan within a variant")
+        if not entry:
+            continue
+        kind = entry["lab:kind"]
+        sample, point, series, unit, number = (entry.get("lab:" + k)
+                                               for k in ("sample", "point", "series", "unit", "number"))
+        if number is not None and type(number) is not int:
+            raise ValueError("Determination number must be an integer")
+        if entry.get("lab:portion") and not sample:
+            raise ValueError("A portion requires a sample")
+        if sample and unit and samples.setdefault((variant, sample), unit) != unit:
+            raise ValueError("Sample assigned to different experimental units")
+        if kind == "повторность опыта":
+            if (units.setdefault((variant, unit), number) != number or
+                    numbers.setdefault((variant, number), unit) != unit):
+                raise ValueError("Conflicting experimental replicate")
+        scope = kind if kind in ("единичный замер", "повторность опыта") else "parallel"
+        key = (variant, scope, number, sample, None if sample else point, series,
+               None if sample or point else unit)
+        if key in seen:
+            raise ValueError("Duplicate determination within variant")
+        seen.add(key)
+
+
 def validate(path):
     schema = json.loads((PROFILE / "work-order.schema.json").read_bytes())
     doc = json.loads(path.read_bytes())
@@ -23,6 +54,7 @@ def validate(path):
         raise ValueError("Duplicate planned row identifier")
     if len({(r["lab:variant"], r["lab:repeat"]) for r in rows}) != len(rows):
         raise ValueError("Duplicate replicate within variant")
+    check_determinations(rows)
     vocabulary = Graph()
     for filename in ("provenance.ttl", "work-order.ttl"):
         vocabulary.parse(PROFILE / filename, format="turtle")
