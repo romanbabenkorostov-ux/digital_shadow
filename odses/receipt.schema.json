@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["@context","type","recordedAt","result:order","sources","result:method","result:conditions","result:plannedEquipment","observations"],
+  "properties": {
+    "@context": {"const": {"@version": 1.1, "@vocab": "https://raw.githubusercontent.com/romanbabenkorostov-ux/digital_shadow/main/odses/provenance.ttl#", "id": "@id", "type": "@type", "series": {"@type": "@id"}, "previous": {"@type": "@id"}, "file": {"@type": "@id"}, "result": "urn:labnoc:result:v1:"}},
+    "type": {"const": "result:Receipt"},
+    "recordedAt": {"type": "string"},
+    "result:order": {"$ref": "#/$defs/uuid"},
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id","type","sha256"],
+        "properties": {
+          "id": {"type": "string"},
+          "type": {"const": "SourceFile"},
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 1
+    },
+    "result:method": {"type": "string"},
+    "result:conditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["environment","result:actual","reason"],
+        "properties": {
+          "environment": {"type": "string"},
+          "result:actual": {"type": ["number","string","null"]},
+          "reason": {"type": ["number","string","null"]}
+        }
+      }
+    },
+    "result:plannedEquipment": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["result:set","result:instrument","result:organization","result:from","result:to"],
+        "properties": {
+          "result:set": {"$ref": "#/$defs/uuid"},
+          "result:instrument": {"$ref": "#/$defs/uuid"},
+          "result:organization": {"$ref": "#/$defs/uuid"},
+          "result:from": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+          "result:to": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}
+        }
+      }
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id","type","result:row","result:variant","result:plot","result:sample","result:parallel","indicator","unit","value","locations","result:reviews","result:outcome","result:kind"],
+        "properties": {
+          "id": {"type": "string"},
+          "type": {"const": "Observation"},
+          "result:row": {"$ref": "#/$defs/uuid"},
+          "result:variant": {"type": "string"},
+          "result:plot": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "result:sample": {"type": "string"},
+          "result:parallel": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "indicator": {"type": "string"},
+          "unit": {"type": "string"},
+          "reason": {"type": ["string","null"]},
+          "result:qualifier": {"type": "string"},
+          "result:limit": {"type": "number"},
+          "value": {},
+          "locations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["type","file","sheet","cell"],
+              "properties": {
+                "type": {"const": "Locator"},
+                "file": {"type": "string"},
+                "sheet": {"const": "Реакция-эффекты"},
+                "cell": {
+                  "type": "string",
+                  "pattern": "^D(?:[2-9]|[1-9][0-9]+)$"
+                }
+              }
+            },
+            "minItems": 1,
+            "maxItems": 1
+          },
+          "result:reviews": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["type","result:version","result:status","result:outcome","author","reason","recordedAt"],
+              "properties": {
+                "type": {"const": "result:Review"},
+                "result:version": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "result:status": {
+                  "enum": ["valid","suspect","invalid","not_measured"]
+                },
+                "result:outcome": {
+                  "enum": ["expert_confirmed","rejected"]
+                },
+                "author": {"type": "string"},
+                "reason": {"type": "string"},
+                "recordedAt": {"type": "string"}
+              }
+            }
+          },
+          "result:outcome": {
+            "enum": ["not_checked","expert_confirmed","rejected"]
+          },
+          "result:kind": {"type": "string"},
+          "result:status": {
+            "enum": ["valid","suspect","invalid","not_measured"]
+          }
+        },
+        "oneOf": [
+          {
+            "type": "object",
+            "required": ["result:kind","value","result:qualifier"],
+            "properties": {
+              "result:kind": {"const": "numeric"},
+              "value": {"type": "number"},
+              "result:qualifier": {"const": "="}
+            },
+            "not": {
+              "required": ["result:limit"]
+            }
+          },
+          {
+            "type": "object",
+            "required": ["result:kind","value"],
+            "properties": {
+              "result:kind": {"const": "text"},
+              "value": {"type": "string"}
+            },
+            "not": {
+              "required": ["result:limit"]
+            }
+          },
+          {
+            "type": "object",
+            "required": ["result:kind","value","result:status"],
+            "properties": {
+              "result:kind": {"const": "missing"},
+              "value": {"type": "null"},
+              "result:status": {"const": "not_measured"}
+            },
+            "not": {
+              "required": ["result:limit"]
+            }
+          },
+          {
+            "type": "object",
+            "required": ["result:kind","value","result:qualifier","result:limit"],
+            "properties": {
+              "result:kind": {"const": "upperBound"},
+              "value": {"type": "string"},
+              "result:qualifier": {"const": "<"},
+              "result:limit": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": ["result:kind","value","result:qualifier"],
+            "properties": {
+              "result:kind": {"const": "belowLOD"},
+              "value": {"type": "string"},
+              "result:qualifier": {"const": "<"}
+            },
+            "not": {
+              "required": ["result:limit"]
+            }
+          },
+          {
+            "type": "object",
+            "required": ["result:kind","value","result:qualifier"],
+            "properties": {
+              "result:kind": {"const": "belowLOQ"},
+              "value": {"type": "string"},
+              "result:qualifier": {"const": "<"}
+            },
+            "not": {
+              "required": ["result:limit"]
+            }
+          }
+        ]
+      },
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "uuid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": {
+          "pattern": "^urn:uuid:[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$",
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@vocab": "https://raw.githubusercontent.com/romanbabenkorostov-ux/digital_shadow/main/odses/provenance.ttl#",
+    "id": "@id",
+    "type": "@type",
+    "series": {
+      "@type": "@id"
+    },
+    "previous": {
+      "@type": "@id"
+    },
+    "file": {
+      "@type": "@id"
+    },
+    "result": "urn:labnoc:result:v1:"
+  },
+  "type": "result:Receipt",
+  "recordedAt": "2026-01-02T10:00:00+00:00",
+  "result:order": {
+    "id": "urn:uuid:00000000-0000-0000-0000-000000000001"
+  },
+  "sources": [
+    {
+      "id": "urn:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "type": "SourceFile",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "result:method": "Учебная методика",
+  "observations": [
+    {
+      "id": "urn:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#00000000-0000-0000-0000-000000000002",
+      "type": "Observation",
+      "result:row": {
+        "id": "urn:uuid:00000000-0000-0000-0000-000000000002"
+      },
+      "result:variant": "Доза",
+      "result:plot": 1,
+      "result:sample": "1-1",
+      "result:parallel": 1,
+      "indicator": "Фосфор",
+      "unit": "мг/кг",
+      "value": 0,
+      "reason": null,
+      "result:kind": "numeric",
+      "result:qualifier": "=",
+      "locations": [
+        {
+          "type": "Locator",
+          "file": "urn:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sheet": "Реакция-эффекты",
+          "cell": "D2"
+        }
+      ],
+      "result:reviews": [
+        {
+          "type": "result:Review",
+          "result:version": 1,
+          "result:status": "suspect",
+          "result:outcome": "rejected",
+          "author": "expert:example",
+          "reason": "Учебная запись. Требуется сверка.",
+          "recordedAt": "2026-01-02T11:00:00+00:00"
+        },
+        {
+          "type": "result:Review",
+          "result:version": 2,
+          "result:status": "valid",
+          "result:outcome": "expert_confirmed",
+          "author": "expert:example",
+          "reason": "Учебная запись. Ноль подтверждён.",
+          "recordedAt": "2026-01-02T12:00:00+00:00"
+        }
+      ],
+      "result:outcome": "expert_confirmed",
+      "result:status": "valid"
+    },
+    {
+      "id": "urn:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#00000000-0000-0000-0000-000000000003",
+      "type": "Observation",
+      "result:row": {
+        "id": "urn:uuid:00000000-0000-0000-0000-000000000003"
+      },
+      "result:variant": "Доза",
+      "result:plot": 1,
+      "result:sample": "1-1",
+      "result:parallel": 2,
+      "indicator": "Фосфор",
+      "unit": "мг/кг",
+      "value": "<0,50",
+      "reason": null,
+      "result:kind": "upperBound",
+      "result:qualifier": "<",
+      "result:limit": 0.5,
+      "locations": [
+        {
+          "type": "Locator",
+          "file": "urn:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sheet": "Реакция-эффекты",
+          "cell": "D3"
+        }
+      ],
+      "result:reviews": [],
+      "result:outcome": "not_checked"
+    },
+    {
+      "id": "urn:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#00000000-0000-0000-0000-000000000004",
+      "type": "Observation",
+      "result:row": {
+        "id": "urn:uuid:00000000-0000-0000-0000-000000000004"
+      },
+      "result:variant": "Доза",
+      "result:plot": 1,
+      "result:sample": "1-1",
+      "result:parallel": 3,
+      "indicator": "Фосфор",
+      "unit": "мг/кг",
+      "value": "<LOD",
+      "reason": null,
+      "result:kind": "belowLOD",
+      "result:qualifier": "<",
+      "locations": [
+        {
+          "type": "Locator",
+          "file": "urn:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sheet": "Реакция-эффекты",
+          "cell": "D4"
+        }
+      ],
+      "result:reviews": [],
+      "result:outcome": "not_checked"
+    },
+    {
+      "id": "urn:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#00000000-0000-0000-0000-000000000005",
+      "type": "Observation",
+      "result:row": {
+        "id": "urn:uuid:00000000-0000-0000-0000-000000000005"
+      },
+      "result:variant": "Доза",
+      "result:plot": 2,
+      "result:sample": "1-2",
+      "result:parallel": 1,
+      "indicator": "Фосфор",
+      "unit": "мг/кг",
+      "value": "<LOQ",
+      "reason": null,
+      "result:kind": "belowLOQ",
+      "result:qualifier": "<",
+      "locations": [
+        {
+          "type": "Locator",
+          "file": "urn:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sheet": "Реакция-эффекты",
+          "cell": "D5"
+        }
+      ],
+      "result:reviews": [],
+      "result:outcome": "not_checked"
+    },
+    {
+      "id": "urn:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#00000000-0000-0000-0000-000000000006",
+      "type": "Observation",
+      "result:row": {
+        "id": "urn:uuid:00000000-0000-0000-0000-000000000006"
+      },
+      "result:variant": "Доза",
+      "result:plot": 2,
+      "result:sample": "1-2",
+      "result:parallel": 2,
+      "indicator": "Фосфор",
+      "unit": "мг/кг",
+      "value": "следы",
+      "reason": null,
+      "result:kind": "text",
+      "locations": [
+        {
+          "type": "Locator",
+          "file": "urn:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sheet": "Реакция-эффекты",
+          "cell": "D6"
+        }
+      ],
+      "result:reviews": [],
+      "result:outcome": "not_checked"
+    },
+    {
+      "id": "urn:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#00000000-0000-0000-0000-000000000007",
+      "type": "Observation",
+      "result:row": {
+        "id": "urn:uuid:00000000-0000-0000-0000-000000000007"
+      },
+      "result:variant": "Доза",
+      "result:plot": 2,
+      "result:sample": "1-2",
+      "result:parallel": 3,
+      "indicator": "Фосфор",
+      "unit": "мг/кг",
+      "value": null,
+      "reason": "Нет пробы",
+      "result:kind": "missing",
+      "locations": [
+        {
+          "type": "Locator",
+          "file": "urn:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sheet": "Реакция-эффекты",
+          "cell": "D7"
+        }
+      ],
+      "result:reviews": [],
+      "result:outcome": "not_checked",
+      "result:status": "not_measured"
+    }
+  ],
+  "result:conditions": [
+    {
+      "environment": "Почва",
+      "result:actual": "Чернозём",
+      "reason": null
+    }
+  ],
+  "result:plannedEquipment": [
+    {
+      "result:set": {
+        "id": "urn:uuid:00000000-0000-0000-0000-000000000014"
+      },
+      "result:instrument": {
+        "id": "urn:uuid:00000000-0000-0000-0000-00000000001f"
+      },
+      "result:organization": {
+        "id": "urn:uuid:00000000-0000-0000-0000-000000000029"
+      },
+      "result:from": "2026-01-01",
+      "result:to": "2026-01-01"
+    },
+    {
+      "result:set": {
+        "id": "urn:uuid:00000000-0000-0000-0000-000000000014"
+      },
+      "result:instrument": {
+        "id": "urn:uuid:00000000-0000-0000-0000-000000000020"
+      },
+      "result:organization": {
+        "id": "urn:uuid:00000000-0000-0000-0000-00000000002a"
+      },
+      "result:from": "2026-01-02",
+      "result:to": "2026-01-02"
+    }
+  ]
+}
