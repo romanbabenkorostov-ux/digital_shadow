@@ -34,3 +34,22 @@ o:block a owl:DatatypeProperty .
 o:row a owl:DatatypeProperty .
 o:column a owl:DatatypeProperty .
 o:component a owl:DatatypeProperty .
+
+o:LocalScale a owl:Class ; rdfs:label "Локальная шкала"@ru .
+o:ScaleStep a owl:Class ; rdfs:label "Ступень шкалы"@ru .
+o:ArchiveThreshold a owl:Class ; rdfs:label "Архивный норматив"@ru .
+o:steps a owl:ObjectProperty ; rdfs:domain o:LocalScale ; rdfs:range o:ScaleStep .
+o:thresholds a owl:ObjectProperty ; rdfs:domain o:ScaleStep ; rdfs:range o:ArchiveThreshold .
+o:packageDigest a owl:DatatypeProperty .
+o:key a owl:DatatypeProperty .
+o:label a owl:DatatypeProperty .
+o:position a owl:DatatypeProperty .
+o:lower a owl:DatatypeProperty .
+o:upper a owl:DatatypeProperty .
+o:lowerInclusive a owl:DatatypeProperty .
+o:upperInclusive a owl:DatatypeProperty .
+o:experiment a owl:DatatypeProperty .
+o:classLabel a owl:DatatypeProperty .
+o:background a owl:DatatypeProperty .
+o:needsReview a owl:DatatypeProperty .
+o:reviewNote a owl:DatatypeProperty .

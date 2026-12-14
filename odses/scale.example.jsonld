@@ -1,0 +1,57 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@vocab": "https://raw.githubusercontent.com/romanbabenkorostov-ux/digital_shadow/main/odses/provenance.ttl#",
+    "id": "@id",
+    "type": "@type",
+    "series": {
+      "@type": "@id"
+    },
+    "previous": {
+      "@type": "@id"
+    },
+    "file": {
+      "@type": "@id"
+    }
+  },
+  "type": "LocalScale",
+  "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "key": "demo-scale",
+  "label": "Изменение учебного индекса",
+  "unit": "%",
+  "steps": [
+    {
+      "type": "ScaleStep",
+      "key": "step-A",
+      "position": 1,
+      "label": "до 7 %",
+      "lower": null,
+      "upper": 7,
+      "lowerInclusive": null,
+      "upperInclusive": null,
+      "thresholds": [
+        {
+          "type": "ArchiveThreshold",
+          "key": "demo-1",
+          "experiment": "demo",
+          "substance": "Учебный материал",
+          "environment": "Почва A",
+          "indicator": "Учебный индекс",
+          "classLabel": "до 7 %",
+          "unit": "мг/кг",
+          "lower": 0,
+          "upper": 18,
+          "lowerInclusive": true,
+          "upperInclusive": false,
+          "background": 2,
+          "needsReview": true,
+          "reviewNote": "Уточнить границу класса у автора",
+          "filename": "training.xlsx",
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "sheet": "Шкала",
+          "cell": "C3"
+        }
+      ]
+    }
+  ]
+}
