@@ -48,13 +48,29 @@
       "id": "urn:uuid:48707e7b-3835-5413-b9d1-12c0d9417dcd",
       "type": "lab:PlannedRow",
       "lab:variant": "Reference",
-      "lab:repeat": 1
+      "lab:repeat": 1,
+      "lab:determination": {
+        "lab:kind": "параллельное определение",
+        "lab:sample": "S1",
+        "lab:series": "A",
+        "lab:unit": "P1",
+        "lab:portion": "H1",
+        "lab:number": 1
+      }
     },
     {
       "id": "urn:uuid:33ecc3de-8e08-5c1a-b804-8191ebac8620",
       "type": "lab:PlannedRow",
       "lab:variant": "Reference",
-      "lab:repeat": 2
+      "lab:repeat": 2,
+      "lab:determination": {
+        "lab:kind": "параллельное определение",
+        "lab:sample": "S1",
+        "lab:series": "A",
+        "lab:unit": "P1",
+        "lab:portion": "H2",
+        "lab:number": 2
+      }
     }
   ]
 }

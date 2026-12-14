@@ -5,7 +5,7 @@
 
 <> a owl:Ontology ; rdfs:label "ODSES work order profile"@en .
 lab:WorkOrder a owl:Class ; rdfs:label "Laboratory work order"@en, "Задание лаборатории"@ru .
-lab:PlannedRow a owl:Class ; rdfs:label "Planned replicate"@en, "Планируемая повторность"@ru .
+lab:PlannedRow a owl:Class ; rdfs:label "Planned row"@en, "Строка плана"@ru .
 lab:draft a owl:ObjectProperty ; rdfs:domain lab:WorkOrder .
 lab:search a owl:ObjectProperty ; rdfs:domain lab:WorkOrder .
 lab:design a owl:ObjectProperty ; rdfs:domain lab:WorkOrder .
@@ -17,3 +17,12 @@ lab:method a owl:DatatypeProperty ; rdfs:domain lab:WorkOrder ; rdfs:range xsd:s
 lab:approvalLocator a owl:DatatypeProperty ; rdfs:domain lab:WorkOrder ; rdfs:range xsd:string .
 lab:variant a owl:DatatypeProperty ; rdfs:domain lab:PlannedRow ; rdfs:range xsd:string .
 lab:repeat a owl:DatatypeProperty ; rdfs:domain lab:PlannedRow ; rdfs:range xsd:integer .
+lab:Determination a owl:Class ; rdfs:label "Planned determination"@en, "Планируемое определение"@ru .
+lab:determination a owl:ObjectProperty ; rdfs:domain lab:PlannedRow ; rdfs:range lab:Determination .
+lab:kind a owl:DatatypeProperty ; rdfs:domain lab:Determination ; rdfs:range xsd:string .
+lab:number a owl:DatatypeProperty ; rdfs:domain lab:Determination ; rdfs:range xsd:integer .
+lab:sample a owl:DatatypeProperty ; rdfs:domain lab:Determination ; rdfs:range xsd:string .
+lab:series a owl:DatatypeProperty ; rdfs:domain lab:Determination ; rdfs:range xsd:string .
+lab:unit a owl:DatatypeProperty ; rdfs:domain lab:Determination ; rdfs:range xsd:string ; rdfs:label "Experimental unit"@en, "Опытная единица"@ru .
+lab:portion a owl:DatatypeProperty ; rdfs:domain lab:Determination ; rdfs:range xsd:string .
+lab:point a owl:DatatypeProperty ; rdfs:domain lab:Determination ; rdfs:range xsd:string .

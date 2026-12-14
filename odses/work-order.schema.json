@@ -163,6 +163,140 @@
           "lab:repeat": {
             "type": "integer",
             "minimum": 1
+          },
+          "lab:determination": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "lab:kind"
+            ],
+            "properties": {
+              "lab:kind": {
+                "enum": [
+                  "единичный замер",
+                  "повторность опыта",
+                  "параллельное определение",
+                  "техническая повторность",
+                  "параллельное измерение",
+                  "повторное измерение"
+                ]
+              },
+              "lab:number": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "lab:sample": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "\\S"
+              },
+              "lab:series": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "\\S"
+              },
+              "lab:unit": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "\\S"
+              },
+              "lab:portion": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "\\S"
+              },
+              "lab:point": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "\\S"
+              }
+            },
+            "if": {
+              "properties": {
+                "lab:kind": {
+                  "const": "единичный замер"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "lab:number": {
+                  "type": "null"
+                }
+              }
+            },
+            "else": {
+              "required": [
+                "lab:number"
+              ],
+              "properties": {
+                "lab:number": {
+                  "type": "integer"
+                }
+              },
+              "if": {
+                "properties": {
+                  "lab:kind": {
+                    "const": "повторность опыта"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "lab:unit"
+                ],
+                "properties": {
+                  "lab:unit": {
+                    "type": "string"
+                  }
+                }
+              },
+              "else": {
+                "required": [
+                  "lab:series"
+                ],
+                "properties": {
+                  "lab:series": {
+                    "type": "string"
+                  }
+                },
+                "anyOf": [
+                  {
+                    "required": [
+                      "lab:sample"
+                    ],
+                    "properties": {
+                      "lab:sample": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  {
+                    "required": [
+                      "lab:point"
+                    ],
+                    "properties": {
+                      "lab:point": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
           }
         },
         "required": [
