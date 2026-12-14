@@ -13,3 +13,27 @@
 The embedded JSON-LD uses the ODSES provenance terms and the work-order vocabulary. In an XLSX workbook, cell A1 on the ODSES sheet contains labnoc.work-order/1. Concatenate the text of A2 and subsequent cells in column A without a separator. Each planned row carries the UUID of its corresponding result row. The example uses fictional identifiers and illustrative hashes. The source identifier must match its SHA-256, and planned row identifiers must be distinct.
 
 [Словарь / Vocabulary](work-order.ttl) · [Схема / JSON Schema](work-order.schema.json) · [Учебный пример / Synthetic example](work-order.example.jsonld)
+
+## Квитанция возврата / Laboratory receipt
+
+[Словарь / Vocabulary](receipt.ttl) · [Схема / JSON Schema](receipt.schema.json) · [Вымышленный пример / Synthetic example](receipt.example.jsonld)
+
+Квитанция связывает одну принятую книгу XLSX с заданием, фактическими условиями, строками наблюдений и историями решений. Для чтения нужны Python 3.12, RDFLib и jsonschema. Выполните из корня репозитория.
+
+```sh
+python scripts/check_receipt.py
+python scripts/check_receipt.py path/to/receipt.jsonld --json
+```
+
+Без аргументов проверяется вымышленный пример. Параметр `--json` выводит весь проверенный документ, включая комментарии и основания решений. Рабочие книги и квитанции могут содержать конфиденциальные сведения. Храните их вне публичного репозитория.
+
+| Исходная запись / Raw value | result:kind | Смысл / Meaning |
+|---|---|---|
+| 0 | numeric | Измеренный ноль / Measured zero |
+| следы | text | Текст / Text |
+| null | missing | Причина обязательна / Reason required |
+| <0,50 | upperBound | Числовой предел 0.5 / Explicit limit |
+| <LOD | belowLOD | Ниже предела обнаружения / Below detection |
+| <LOQ | belowLOQ | Ниже предела количественного определения / Below quantification |
+
+The reader validates one receipt offline. It returns the original JSON structure, including ordered reviews, raw spelling and explicit nulls. Use the source digest and row key together to distinguish corrected workbooks. A missing value is represented in RDF by its kind. Planned equipment does not establish actual use. Source identifiers are checked for consistency, but verifying the workbook hash requires the original file. Receipt and Revision are separate profiles.

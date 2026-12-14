@@ -1,0 +1,29 @@
+@prefix r: <urn:labnoc:result:v1:> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<urn:labnoc:result:v1:receipt> a owl:Ontology .
+r:Receipt a owl:Class ; rdfs:label "Квитанция возврата ODSES"@ru .
+r:Review a owl:Class ; rdfs:label "Решение эксперта по строке возврата"@ru .
+r:reviews a owl:ObjectProperty ; rdfs:range r:Review .
+r:plannedEquipment a owl:ObjectProperty ; rdfs:label "Приборы в выданном задании"@ru .
+r:order a owl:ObjectProperty .
+r:conditions a owl:ObjectProperty .
+r:set a owl:ObjectProperty .
+r:instrument a owl:ObjectProperty .
+r:organization a owl:ObjectProperty .
+r:row a owl:ObjectProperty .
+r:method a owl:DatatypeProperty .
+r:actual a owl:DatatypeProperty .
+r:from a owl:DatatypeProperty .
+r:to a owl:DatatypeProperty .
+r:variant a owl:DatatypeProperty .
+r:plot a owl:DatatypeProperty .
+r:sample a owl:DatatypeProperty .
+r:parallel a owl:DatatypeProperty .
+r:kind a owl:DatatypeProperty .
+r:qualifier a owl:DatatypeProperty .
+r:limit a owl:DatatypeProperty .
+r:version a owl:DatatypeProperty .
+r:status a owl:DatatypeProperty .
+r:outcome a owl:DatatypeProperty .
