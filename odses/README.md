@@ -49,3 +49,11 @@ The reader validates one receipt offline. It returns the original JSON structure
 Один документ описывает одну шкалу в редакции пакета `packageDigest`. Границы ступени выражены в единице шкалы. Вложенный норматив задаёт свой интервал и единицу, фон, признак проверки и ссылку на исходную ячейку. Вымышленный пример связывает границу 7 % с интервалом 0–18 мг/кг. Правило включения границы в 7 % неизвестно. Для концентрации 0 входит в интервал, 18 исключается. Значение `null` в признаке включения означает отсутствие сведений. Если сама граница отсутствует, признак также должен быть `null`. При чтении RDF пустые поля не образуют троек.
 
 Run `python scripts/check_scale.py` for the synthetic example. Each step uses the scale unit. Each nested threshold uses its own unit and retains source provenance. A threshold is a reference interval, separate from measurements and published averages. The checker preserves unknown endpoints and does not infer a class for a new observation.
+
+## Файлы опыта / Design files
+
+[Схема](design-files.schema.json) · [Учебный пример](design-files.example.jsonld)
+
+Команда `python scripts/check_design_files.py список.jsonld` проверяет список файлов одной редакции плана опыта. У каждого файла указаны имя, описание, размер в байтах и SHA-256. В примере указан пустой файл. Перед передачей проверьте, можно ли раскрывать имена файлов и текст плана.
+
+The checker validates a PROV Plan and reads its source references as RDF offline. It never opens the listed paths. To confirm file integrity, compare the original bytes with the listed digest separately. The plan identifier refers to the full design revision.

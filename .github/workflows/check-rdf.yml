@@ -2,9 +2,9 @@ name: Validate asset RDF
 
 on:
   push:
-    paths: ['ontology/**', 'examples/**', 'scripts/check_rdf.py', 'scripts/check_scale.py', 'scripts/test_scale.py', 'odses/**', 'scripts/check_work_order.py', 'scripts/test_work_order.py', 'scripts/check_receipt.py', 'scripts/test_receipt.py', '.github/workflows/check-rdf.yml']
+    paths: ['ontology/**', 'examples/**', 'scripts/check_rdf.py', 'scripts/check_design_files.py', 'scripts/test_design_files.py', 'scripts/check_scale.py', 'scripts/test_scale.py', 'odses/**', 'scripts/check_work_order.py', 'scripts/test_work_order.py', 'scripts/check_receipt.py', 'scripts/test_receipt.py', '.github/workflows/check-rdf.yml']
   pull_request:
-    paths: ['ontology/**', 'examples/**', 'scripts/check_rdf.py', 'scripts/check_scale.py', 'scripts/test_scale.py', 'odses/**', 'scripts/check_work_order.py', 'scripts/test_work_order.py', 'scripts/check_receipt.py', 'scripts/test_receipt.py', '.github/workflows/check-rdf.yml']
+    paths: ['ontology/**', 'examples/**', 'scripts/check_rdf.py', 'scripts/check_design_files.py', 'scripts/test_design_files.py', 'scripts/check_scale.py', 'scripts/test_scale.py', 'odses/**', 'scripts/check_work_order.py', 'scripts/test_work_order.py', 'scripts/check_receipt.py', 'scripts/test_receipt.py', '.github/workflows/check-rdf.yml']
 
 permissions:
   contents: read
@@ -25,3 +25,4 @@ jobs:
       - run: python scripts/test_work_order.py
       - run: python scripts/check_receipt.py
       - run: python scripts/test_receipt.py
+      - run: python scripts/test_design_files.py
