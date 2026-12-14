@@ -2,9 +2,9 @@ name: Validate asset RDF
 
 on:
   push:
-    paths: ['ontology/**', 'examples/**', 'scripts/check_rdf.py', 'odses/**', 'scripts/check_work_order.py', 'scripts/test_work_order.py', 'scripts/check_receipt.py', 'scripts/test_receipt.py', '.github/workflows/check-rdf.yml']
+    paths: ['ontology/**', 'examples/**', 'scripts/check_rdf.py', 'scripts/check_scale.py', 'scripts/test_scale.py', 'odses/**', 'scripts/check_work_order.py', 'scripts/test_work_order.py', 'scripts/check_receipt.py', 'scripts/test_receipt.py', '.github/workflows/check-rdf.yml']
   pull_request:
-    paths: ['ontology/**', 'examples/**', 'scripts/check_rdf.py', 'odses/**', 'scripts/check_work_order.py', 'scripts/test_work_order.py', 'scripts/check_receipt.py', 'scripts/test_receipt.py', '.github/workflows/check-rdf.yml']
+    paths: ['ontology/**', 'examples/**', 'scripts/check_rdf.py', 'scripts/check_scale.py', 'scripts/test_scale.py', 'odses/**', 'scripts/check_work_order.py', 'scripts/test_work_order.py', 'scripts/check_receipt.py', 'scripts/test_receipt.py', '.github/workflows/check-rdf.yml']
 
 permissions:
   contents: read
@@ -19,6 +19,8 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install rdflib==7.6.0 'jsonschema>=4.18,<5'
       - run: python scripts/check_rdf.py
+      - run: python scripts/check_scale.py
+      - run: python scripts/test_scale.py
       - run: python scripts/check_work_order.py
       - run: python scripts/test_work_order.py
       - run: python scripts/check_receipt.py

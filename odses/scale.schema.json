@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["@context", "type", "packageDigest", "key", "label", "unit", "steps"],
+  "properties": {
+    "@context": {
+      "const": {
+        "@version": 1.1,
+        "@vocab": "https://raw.githubusercontent.com/romanbabenkorostov-ux/digital_shadow/main/odses/provenance.ttl#",
+        "id": "@id",
+        "type": "@type",
+        "series": {
+          "@type": "@id"
+        },
+        "previous": {
+          "@type": "@id"
+        },
+        "file": {
+          "@type": "@id"
+        }
+      }
+    },
+    "type": {
+      "const": "LocalScale"
+    },
+    "packageDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "key": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "label": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "unit": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/step"
+      },
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "key", "position", "label", "lower", "upper", "lowerInclusive", "upperInclusive", "thresholds"],
+      "properties": {
+        "type": {
+          "const": "ScaleStep"
+        },
+        "key": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "position": {
+          "type": "integer"
+        },
+        "label": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "lower": {
+          "type": ["number", "null"]
+        },
+        "upper": {
+          "type": ["number", "null"]
+        },
+        "lowerInclusive": {
+          "type": ["boolean", "null"]
+        },
+        "upperInclusive": {
+          "type": ["boolean", "null"]
+        },
+        "thresholds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/threshold"
+          }
+        }
+      }
+    },
+    "threshold": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "key", "experiment", "substance", "environment", "indicator", "classLabel", "unit", "lower", "upper", "lowerInclusive", "upperInclusive", "background", "needsReview", "reviewNote", "filename", "sha256", "sheet", "cell"],
+      "properties": {
+        "type": {
+          "const": "ArchiveThreshold"
+        },
+        "key": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "experiment": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "substance": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "environment": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "indicator": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "classLabel": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "unit": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "lower": {
+          "type": ["number", "null"]
+        },
+        "upper": {
+          "type": ["number", "null"]
+        },
+        "lowerInclusive": {
+          "type": ["boolean", "null"]
+        },
+        "upperInclusive": {
+          "type": ["boolean", "null"]
+        },
+        "background": {
+          "type": ["number", "null"]
+        },
+        "needsReview": {
+          "type": "boolean"
+        },
+        "reviewNote": {
+          "type": ["string", "null"]
+        },
+        "filename": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "sheet": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "cell": {
+          "type": "string",
+          "pattern": "^[A-Z]+[1-9][0-9]*$"
+        }
+      }
+    }
+  }
+}

@@ -41,3 +41,11 @@ python scripts/check_receipt.py path/to/receipt.jsonld --json
 | <LOQ | belowLOQ | Ниже предела количественного определения / Below quantification |
 
 The reader validates one receipt offline. It returns the original JSON structure, including ordered reviews, raw spelling and explicit nulls. Use the source digest and row key together to distinguish corrected workbooks. A missing value is represented in RDF by its kind. Planned equipment does not establish actual use. Source identifiers are checked for consistency, but verifying the workbook hash requires the original file. Receipt and Revision are separate profiles.
+
+## Локальная шкала и архивные нормативы / Local scale and archival thresholds
+
+[Словарь](provenance.ttl) · [Схема](scale.schema.json) · [Учебный пример](scale.example.jsonld)
+
+Один документ описывает одну шкалу в редакции пакета `packageDigest`. Границы ступени выражены в единице шкалы. Вложенный норматив задаёт свой интервал и единицу, фон, признак проверки и ссылку на исходную ячейку. Вымышленный пример связывает границу 7 % с интервалом 0–18 мг/кг. Правило включения границы в 7 % неизвестно. Для концентрации 0 входит в интервал, 18 исключается. Значение `null` в признаке включения означает отсутствие сведений. Если сама граница отсутствует, признак также должен быть `null`. При чтении RDF пустые поля не образуют троек.
+
+Run `python scripts/check_scale.py` for the synthetic example. Each step uses the scale unit. Each nested threshold uses its own unit and retains source provenance. A threshold is a reference interval, separate from measurements and published averages. The checker preserves unknown endpoints and does not infer a class for a new observation.
